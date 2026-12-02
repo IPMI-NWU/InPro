@@ -1,15 +1,11 @@
-# InPro: Introspective Prototype-guided Framework with Consensus Pseudo-Label for Gaze-Supervised Cardiac Segmentation
+# Seeing More with Less: Introspective Prototype-guided Learning for Gaze-Supervised Cardiac Segmentation
 
-> Cardiac segmentation is an essential step in cardiovascular disease diagnosis, but creating fully annotated labels remains time-consuming and expensive, underscoring the necessity for innovative strategies that reduce dependence on dense annotations. 
-Eye-tracking provides a cost-effective source of supervision that can be seamlessly integrated into radiologists' workflows without additional annotation burdens. Gaze signals implicitly encode diagnostic attention, providing weak yet semantically informative cues for model optimization. 
-Nevertheless, in multi-class settings, the inherent sparsity and ambiguity of gaze limit supervision quality, leading to class diffusion and inaccurate segmentation of spatially adjacent regions.
-To address these challenges, we propose the Introspective Prototype-guided framework (InPro) for gaze-supervised cardiac segmentation. Specifically, the introspective prototype construction module constructs reliable prototypes by exploiting similarity queries across inter-view features with an
-introspective matching strategy. To further mitigate ambiguity in gaze, the consensus fusion pseudo-label module infers labels in uncertain regions via multi-prototype consensus, enhancing supervisory
-signals.
-Finally, to reduce class confusion, prototype-centric contrastive learning (PCL) is employed to promote intra-class feature compactness and maximize inter-class feature separability.
-Experimental results on two public cardiac datasets and two public general medical datasets demonstrate that InPro outperforms state-of-the-art methods for gaze-supervised medical image segmentation.
+![](./fig/fig-intro.png)
 
-![](./fig/fig-InPro.png)
+> Cardiac segmentation is essential for cardiovascular disease diagnosis, but obtaining pixel-level annotations remains labor-intensive and costly, underscoring the need for annotation-efficient strategies. Gaze provides a cost-effective source of weak supervision that can be seamlessly integrated into clinical workflows. However, in multi-class settings, gaze sparsity and ambiguity compromise the reliability and spatial coverage of supervision, while visual similarities between adjacent anatomical structures further exacerbate class confusion. To address these challenges, we propose Introspective Prototype-guided Learning (InPro), which aims to learn discriminative anatomical representations from sparse gaze cues for cardiac segmentation. Specifically, the introspective prototype construction builds reliable prototypes through inter-view similarity queries and an introspective matching strategy. Building upon these prototypes, consensus category propagation selectively infers class assignments for unlabeled regions through cross-view prototype consensus, enabling propagation of sparse supervision. Finally, prototype-centric discrimination employs prototypes as anchors to enhance intra-class consistency and inter-class separability, improving discrimination between adjacent anatomical structures.
+
+
+![](./fig/fig-method.png)
 
 # Model Weights
 The download links and extraction codes for our model weights are as follows：[Checkpoint](https://pan.baidu.com/s/1cRE9u6sSXicBgcr9r1AgjA?pwd=7777)
@@ -21,7 +17,7 @@ The download links and extraction codes for our model weights are as follows：[
 The gaze annotations for both the ACDC and MSCMRseg datasets can be downloaded from [Gaze](https://pan.baidu.com/s/1hGczmx0iRVhT8YJazbUi0g).
 
 ## Qualitative Results
-![1.0](./fig/fig-result.png)
+![1.0](./fig/fig-exp.png)
 
 ## Requirements
 * python 3.8 <br>
