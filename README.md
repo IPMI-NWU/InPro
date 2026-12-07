@@ -43,7 +43,7 @@ The reference dependency versions provided for this project are:
 Before launching training:
 
 1. Prepare the dataset and verify the weak-label source in `data/mscmr.py`.
-2. Check the initialization checkpoint in `main.py`. The current implementation unconditionally loads the checkpoint specified by its local `model_path` before entering training, including when `--resume` is provided. The example commands below therefore require that initialization checkpoint to be configured and available; they do not describe training from random initialization.
+2. Check the initialization checkpoint in `main.py`.
 3. Select a separate output directory for each dataset and experiment.
 
 ### ACDC
@@ -85,7 +85,7 @@ The current exporter writes uncompressed `.nii` files for the standard `.nii.gz`
 
 Dice is evaluated separately for RV, MYO, and LV. When both prediction and reference are empty for a structure, the implementation assigns Dice `1`; when only one is empty, it assigns Dice `0`.
 
-In `stats.csv`, `Dice mean` averages the volume–structure records, whereas `Dice std` is the sample standard deviation of those pooled records. It is **not** the standard deviation of the per-volume three-class averages. Keep this aggregation distinction explicit when preparing comparison tables.
+In `stats.csv`, `Dice mean` averages the volume–structure records, whereas `Dice std` is the sample standard deviation of those pooled records. It is **not** the standard deviation of the per-volume three-class averages.
 
 ## Qualitative Results
 ![1.0](./fig/fig-exp.png)
